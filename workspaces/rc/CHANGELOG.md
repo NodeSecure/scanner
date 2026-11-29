@@ -1,5 +1,11 @@
 # @nodesecure/rc
 
+## 5.6.1
+
+### Patch Changes
+
+- [#768](https://github.com/NodeSecure/scanner/pull/768) [`128e41d`](https://github.com/NodeSecure/scanner/commit/128e41d9f8ed7aa8b71eba0e6806c2e14d6caea1) Thanks [@fraxken](https://github.com/fraxken)! - fix(rc): explicitly write the configuration on disk in write() since @openally/config 2.1.0 no longer does it on close()
+
 ## 5.6.0
 
 ### Minor Changes
