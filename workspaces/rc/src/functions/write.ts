@@ -42,6 +42,7 @@ export async function write(
     const newPayloadValue = partialUpdate ? Object.assign(cfg.payload, payload) : payload as RC;
     cfg.payload = newPayloadValue;
 
+    await cfg.writeOnDisk();
     await cfg.close();
 
     return Ok(void 0);
