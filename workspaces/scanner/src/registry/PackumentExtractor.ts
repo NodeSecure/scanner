@@ -2,6 +2,7 @@
 import type { Packument } from "@nodesecure/npm-types";
 import { packageJSONIntegrityHash } from "@nodesecure/mama";
 import { toContactWithMetadata } from "@nodesecure/contact";
+import { parseAuthor, type ParsedMaintainer } from "@nodesecure/utils";
 
 // Import Internal Dependencies
 import type {
@@ -40,6 +41,8 @@ export class PackumentExtractor {
       this.#packument.versions[version],
       { isFromRemoteRegistry: true }
     );
+    // The registry can return the author as a raw string (e.g. "GitLab")
+    const author = parseAuthor(this.#packument.author);
 
     return {
       homepage: this.#packument.homepage || null,
@@ -53,18 +56,19 @@ export class PackumentExtractor {
       },
       ...this.#extractMaintainers(
         this.#packument,
-        this.#packument.author?.name ?? null
+        author
       )
     };
   }
 
   #extractMaintainers(
     packument: Packument,
-    authorName: string | null
+    author: ParsedMaintainer | null
   ) {
+    const authorName = author?.name ?? null;
     const publishers = new Set();
     const result: Pick<Dependency["metadata"], "author" | "publishers" | "maintainers" | "hasManyPublishers"> = {
-      author: packument.author ? toContactWithMetadata(packument.author) : null,
+      author: author ? toContactWithMetadata(author) : null,
       publishers: [],
       maintainers: packument.maintainers?.map(toContactWithMetadata) ?? [],
       hasManyPublishers: false

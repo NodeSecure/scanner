@@ -159,7 +159,6 @@ describe("depWalker", { concurrency: 2 }, () => {
       "@nodesecure/npm-types",
       "@openally/httpie",
       "@openally/result",
-      "lru-cache",
       "nanodelay",
       "nanoevents",
       "nanoid",
@@ -186,10 +185,10 @@ describe("depWalker", { concurrency: 2 }, () => {
     assert.strictEqual(typeof metadata.startedAt, "number");
     assert.strictEqual(typeof metadata.executionTime, "number");
     assert.strictEqual(Array.isArray(metadata.apiCalls), true);
-    assert.strictEqual(metadata.apiCallsCount, 57);
+    assert.strictEqual(metadata.apiCallsCount, 53);
     assert.strictEqual(metadata.errorCount, 2);
     assert.strictEqual(metadata.errors.length, 2);
-    assert.strictEqual(statsCount(), 55);
+    assert.strictEqual(statsCount(), 51);
     assert.deepEqual(metadata.apiCalls.flatMap(({ name, tarball }) => (name.startsWith("tarball.scanDirOrArchive") ?
       [tarball] : [])).sort(byFilesCount),
     [{ path: "All", filesCount: 37 },
@@ -197,10 +196,9 @@ describe("depWalker", { concurrency: 2 }, () => {
       { path: "EntryFileAnalyser", filesCount: 11 },
       { path: "EntryFileAnalyser", filesCount: 5 },
       { path: "NONE", filesCount: 3 },
-      { path: "EntryFileAnalyser", filesCount: 6 },
-      { path: "EntryFileAnalyser", filesCount: 17 },
-      { path: "EntryFileAnalyser", filesCount: 47 },
+      { path: "EntryFileAnalyser", filesCount: 30 },
       { path: "EntryFileAnalyser", filesCount: 67 },
+      { path: "EntryFileAnalyser", filesCount: 95 },
       { path: "EntryFileAnalyser", filesCount: 214 }].sort(byFilesCount));
   });
 
