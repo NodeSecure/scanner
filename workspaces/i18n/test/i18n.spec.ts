@@ -122,7 +122,8 @@ describe("getTokenSync", () => {
       () => i18n.getTokenSync("lang"),
       {
         name: "Error",
-        message: "language has been updated, please run `await i18n.getLocalLang()` to make sure to use updated language"
+        message: "language has been updated, please run `await i18n.getLocalLang()` " +
+          "to make sure to use updated language"
       }
     );
   });

@@ -94,7 +94,10 @@ export function getTokenSync(
   }
 
   if (CONSTANTS.LANG_UPDATED) {
-    throw new Error("language has been updated, please run `await i18n.getLocalLang()` to make sure to use updated language");
+    throw new Error(
+      "language has been updated, please run `await i18n.getLocalLang()` " +
+      "to make sure to use updated language"
+    );
   }
 
   const langToken = lodashGet(languages[CONSTANTS.CURRENT_LANG], token);

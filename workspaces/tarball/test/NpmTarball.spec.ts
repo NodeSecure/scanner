@@ -40,7 +40,8 @@ describe("NpmTarball", () => {
     assert.ok(result.code.warnings.length === 0);
   });
 
-  test("it should have a shady-link warning when a hostname resolve a private ip address with collectables", async() => {
+  test("it should have a shady-link warning when a hostname " +
+    "resolve a private ip address with collectables", async() => {
     const mama = await ManifestManager.fromPackageJSON(path.join(kFixturePath, "shady-link", "package.json"));
     const npmTarball = new NpmTarball(mama);
     const hostnameSet = new DefaultCollectableSet("hostname");
@@ -130,7 +131,8 @@ describe("NpmTarball", () => {
     assert.equal(result.code.warnings.length, 0);
   });
 
-  test("it should have a shady-link warning when a hostname resolve a private ip address without options", async() => {
+  test("it should have a shady-link warning when a hostname " +
+    "resolve a private ip address without options", async() => {
     const mama = await ManifestManager.fromPackageJSON(path.join(kFixturePath, "shady-link", "package.json"));
     const npmTarball = new NpmTarball(mama);
 
@@ -165,7 +167,8 @@ describe("NpmTarball", () => {
     );
   });
 
-  test("it should have a shady-link warning when a hostname resolve a private ip address without hostname set", async() => {
+  test("it should have a shady-link warning when a hostname " +
+    "resolve a private ip address without hostname set", async() => {
     const mama = await ManifestManager.fromPackageJSON(path.join(kFixturePath, "shady-link", "package.json"));
     const npmTarball = new NpmTarball(mama);
 

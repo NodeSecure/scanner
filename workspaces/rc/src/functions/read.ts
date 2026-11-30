@@ -46,7 +46,11 @@ export async function read(
   options: readOptions = Object.create(null)
 ): Promise<Result<RC, NodeJS.ErrnoException>> {
   try {
-    const { createIfDoesNotExist = Boolean(options.createMode), createMode, memoize: memoizeRc = false } = options;
+    const {
+      createIfDoesNotExist = Boolean(options.createMode),
+      createMode,
+      memoize: memoizeRc = false
+    } = options;
 
     const cfgPath = path.join(location, CONSTANTS.CONFIGURATION_NAME);
     const cfg = new AsynchronousConfig<RC>(cfgPath, {

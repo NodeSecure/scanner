@@ -74,7 +74,8 @@ function cleanupPayload(payload: Payload) {
       // @ts-ignore
       delete verDescriptor.composition.required_files;
     }
-    for (const contributor of [pkg.metadata.author, ...pkg.metadata.publishers, ...pkg.metadata.maintainers]) {
+    const contributors = [pkg.metadata.author, ...pkg.metadata.publishers, ...pkg.metadata.maintainers];
+    for (const contributor of contributors) {
       // this is a dynamic property
       delete contributor.npmAvatar;
     }
@@ -95,7 +96,9 @@ describe("depWalker", { concurrency: 2 }, () => {
     const resultAsJSON = JSON.parse(JSON.stringify(result.dependencies, null, 2));
     cleanupPayload(resultAsJSON);
 
-    const expectedResult = JSON.parse(readFileSync(path.join(kFixturePath, "slimio.is-result.json"), "utf-8"));
+    const expectedResult = JSON.parse(
+      readFileSync(path.join(kFixturePath, "slimio.is-result.json"), "utf-8")
+    );
     assert.deepEqual(resultAsJSON, expectedResult);
     assert.strictEqual(errorCount(), 0);
   });
@@ -138,7 +141,8 @@ describe("depWalker", { concurrency: 2 }, () => {
     assert.strictEqual(errorCount(), 0);
   });
 
-  it("should collect walk errors and metadata stats for unresolvable git dependencies", { skip }, async(t) => {
+  it("should collect walk errors and metadata stats for " +
+    "unresolvable git dependencies", { skip }, async(t) => {
     Vulnera.setStrategy(Vulnera.strategies.GITHUB_ADVISORY);
     const { logger, errors, statsCount } = buildLogger();
     t.after(() => logger.removeAllListeners());
@@ -189,9 +193,11 @@ describe("depWalker", { concurrency: 2 }, () => {
     assert.strictEqual(metadata.errorCount, 2);
     assert.strictEqual(metadata.errors.length, 2);
     assert.strictEqual(statsCount(), 51);
-    assert.deepEqual(metadata.apiCalls.flatMap(({ name, tarball }) => (name.startsWith("tarball.scanDirOrArchive") ?
-      [tarball] : [])).sort(byFilesCount),
-    [{ path: "All", filesCount: 37 },
+    const tarballStats = metadata.apiCalls
+      .flatMap(({ name, tarball }) => (name.startsWith("tarball.scanDirOrArchive") ? [tarball] : []))
+      .sort(byFilesCount);
+    assert.deepEqual(tarballStats, [
+      { path: "All", filesCount: 37 },
       { path: "EntryFileAnalyser", filesCount: 5 },
       { path: "EntryFileAnalyser", filesCount: 11 },
       { path: "EntryFileAnalyser", filesCount: 5 },
@@ -199,7 +205,8 @@ describe("depWalker", { concurrency: 2 }, () => {
       { path: "EntryFileAnalyser", filesCount: 30 },
       { path: "EntryFileAnalyser", filesCount: 67 },
       { path: "EntryFileAnalyser", filesCount: 95 },
-      { path: "EntryFileAnalyser", filesCount: 214 }].sort(byFilesCount));
+      { path: "EntryFileAnalyser", filesCount: 214 }
+    ].sort(byFilesCount));
   });
 
   function byFilesCount<T extends { filesCount: number; } | undefined>(a: T, b: T) {
@@ -283,7 +290,8 @@ describe("depWalker", { concurrency: 2 }, () => {
   });
 
   describe("npx & bin confusion", () => {
-    it("should emit a global warning for both the unclaimed npx binary and the unclaimed bin name", { skip }, async(t) => {
+    it("should emit a global warning for both the unclaimed npx " +
+      "binary and the unclaimed bin name", { skip }, async(t) => {
       Vulnera.setStrategy(Vulnera.strategies.GITHUB_ADVISORY);
       const { logger } = buildLogger();
       t.after(() => logger.removeAllListeners());

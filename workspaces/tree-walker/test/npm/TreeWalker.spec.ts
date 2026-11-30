@@ -147,7 +147,8 @@ describe("npm.TreeWalker", () => {
   });
 
   test(`Given the local scanner workspace as Manifest with maxDepth: 1
-    it must return all workspaces as Dependency and complete the manifest name and version with default values`, async() => {
+    it must return all workspaces as Dependency and complete the manifest name and version
+    with default values`, async() => {
     const manifestLocation = path.join(import.meta.dirname, "..", "..", "..", "..", "package.json");
 
     const manifest = (
@@ -189,8 +190,10 @@ describe("npm.TreeWalker", () => {
       names,
       [
         ...manifestWorkspaces,
-        // Note: there is a BUG with arborist including 'typescript' as a workspace dependency
-        // Test will break when the BUG will be fixed
+        /*
+         * Note: there is a BUG with arborist including 'typescript' as a workspace dependency
+         * Test will break when the BUG will be fixed
+         */
         "typescript",
         "workspace"
       ].sort(sortByName)
@@ -233,7 +236,8 @@ describe("npm.TreeWalker", () => {
   });
 
   describe("relationsMaps", () => {
-    it("should always be cleared when triggering walk() and return an empty Map if the package has no dependencies", async() => {
+    it("should always be cleared when triggering walk() and return " +
+      "an empty Map if the package has no dependencies", async() => {
       const manifest = await pacote.manifest(
         "@nodesecure/fs-walk@2.0.0"
       );

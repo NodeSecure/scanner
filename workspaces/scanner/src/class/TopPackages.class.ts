@@ -26,8 +26,10 @@ export class TopPackages {
   ): string[] {
     const similarPackages: string[] = [];
     for (const popularPackageNameInRepository of this.#packages) {
-      // If the package to be installed is itself found within the Top Packages dataset
-      // then we don't report on it
+      /*
+       * If the package to be installed is itself found within the Top Packages dataset
+       * then we don't report on it
+       */
       if (packageName === popularPackageNameInRepository) {
         return [];
       }

@@ -42,9 +42,11 @@ whether there are any security risks.
 RULES:
   ${kReportFormat}
 
-  - Do not limit your analysis to the payload result, while the scanner is running, you should grep every js,ts,jsx,tsx files
-    in the current working directory and analyze them on your own, but wait the scanner payload to provide your conclusion.
-  - Keep the raw payload in your global context so that the user can ask you some questions after the analysis.
+  - Do not limit your analysis to the payload result, while the scanner is running,
+    you should grep every js,ts,jsx,tsx files in the current working directory and
+    analyze them on your own, but wait the scanner payload to provide your conclusion.
+  - Keep the raw payload in your global context so that the user can ask you some
+    questions after the analysis.
   - If uncertain, set confidence to Low or Medium and explain why.
   - Prefer payload fields when relevant.
    - Otherwise, use code line ranges or short non - executable code excerpts.
@@ -83,10 +85,12 @@ RULES:
   ${kReportFormat}
   - Recommendation: install | install with caution | do not install
 
-  - Keep the raw payloads and the raw specs in your global context so that the user can ask you some questions after the analysis.
+  - Keep the raw payloads and the raw specs in your global context so that the user
+    can ask you some questions after the analysis.
 
 - Constraints:
-  - Do not try to read any files during the analysis you only need to wait for the scanner to finish its analysis.
+  - Do not try to read any files during the analysis you only need to wait for the
+    scanner to finish its analysis.
   ${kConstraints}
 
 ---BEGIN_SPECS---

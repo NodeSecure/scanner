@@ -215,21 +215,21 @@ export type GlobalWarning = { message: string; } & (
 
 export type ApiStats = {
   /**
-    * UNIX Timestamp just before the api call start
-  */
+   * UNIX Timestamp just before the api call start
+   */
   startedAt: number;
   /**
-    * Execution time in milliseconds
-  */
+   * Execution time in milliseconds
+   */
   executionTime: number;
 
   /**
-    * Name of the api call
-  */
+   * Name of the api call
+   */
   name: string;
   /**
-    * Tarball specific stats
-  */
+   * Tarball specific stats
+   */
   tarball?: {
     path: Path;
     filesCount: number;
@@ -241,30 +241,30 @@ export type Error = {
   message?: string;
   stack?: string;
   /**
-    * HTTP Status code
-  */
+   * HTTP Status code
+   */
   statusCode?: number;
 };
 
 export type Stats = {
   /**
-    * UNIX Timestamp when the scan started
-  */
+   * UNIX Timestamp when the scan started
+   */
   startedAt: number;
   /**
-    * Execution time in milliseconds
-  */
+   * Execution time in milliseconds
+   */
   executionTime: number;
 
   /**
-    * Number of external API calls
-  */
+   * Number of external API calls
+   */
   apiCallsCount: number;
 
   apiCalls: ApiStats[];
   /**
-    * Number of errors
-  */
+   * Number of errors
+   */
   errorCount: number;
 
   errors: Error[];

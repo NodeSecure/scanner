@@ -74,7 +74,9 @@ describe("parseManifestAuthor", () => {
   });
 
   it("parse an author field with name, email and URL", () => {
-    const result = utils.parseManifestAuthor("John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)");
+    const result = utils.parseManifestAuthor(
+      "John-David Dalton <john.david.dalton@gmail.com> (http://allyoucanleet.com/)"
+    );
     assert.deepEqual(result, {
       name: "John-David Dalton",
       email: "john.david.dalton@gmail.com",
@@ -121,7 +123,9 @@ describe("parseManifestAuthor", () => {
     });
 
     it("should be able to parse the first author author field with name and URL", () => {
-      const result = utils.parseManifestAuthor("John-David Dalton (http://allyoucanleet.com/), Alicia B (http://a.com/)");
+      const result = utils.parseManifestAuthor(
+        "John-David Dalton (http://allyoucanleet.com/), Alicia B (http://a.com/)"
+      );
       assert.deepEqual(result, {
         name: "John-David Dalton",
         url: "http://allyoucanleet.com/"

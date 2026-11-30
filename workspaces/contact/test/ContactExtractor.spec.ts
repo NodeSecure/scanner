@@ -18,8 +18,12 @@ import {
 // CONSTANTS
 const kManifestFixturePath = join(import.meta.dirname, "fixtures", "manifest");
 const kPackumentFixturePath = join(import.meta.dirname, "fixtures", "packument");
-const kManifest: PackumentVersion = JSON.parse(readFileSync(join(kManifestFixturePath, "/manifest.json"), "utf8"));
-const kPackument: Packument = JSON.parse(readFileSync(join(kPackumentFixturePath, "/packument.json"), "utf8"));
+const kManifest: PackumentVersion = JSON.parse(
+  readFileSync(join(kManifestFixturePath, "/manifest.json"), "utf8")
+);
+const kPackument: Packument = JSON.parse(
+  readFileSync(join(kPackumentFixturePath, "/packument.json"), "utf8")
+);
 
 describe("ContactExtractor", () => {
   test("Given a contact with no name, it should not throw an Error", async() => {
@@ -39,7 +43,8 @@ describe("ContactExtractor", () => {
 
   describe("fromDependencies", () => {
     test(`Given three dependencies where the Highlighted Contact appears two times,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.`
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.`
     , async() => {
       const highlighted: Contact = {
         name: "john doe"
@@ -64,7 +69,8 @@ describe("ContactExtractor", () => {
     });
 
     test(`Given a Contact with a RegExp name and three dependencies where the name appears two times,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.`
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.`
     , async() => {
       const highlighted: Contact = {
         name: "/.*xxaaahelllowwworld.*/i"
@@ -152,7 +158,8 @@ describe("ContactExtractor", () => {
     });
 
     test(`Given dependencies where the Highlighted Contact is the author of the package,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.
       `, async() => {
       const highlighted: Contact = {
         name: "TJ Holowaychuk"
@@ -171,7 +178,8 @@ describe("ContactExtractor", () => {
     });
 
     test(`Given dependencies where the Highlighted Contact are maintainers of the package,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.
       `, async() => {
       const extractor = new ContactExtractor({
         highlight: [{
@@ -245,7 +253,8 @@ describe("ContactExtractor", () => {
     });
 
     test(`Given a packument where the Highlighted Contact is the author of the package,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.
       `, async() => {
       const highlighted: Contact = {
         name: "TJ Holowaychuk"
@@ -264,7 +273,8 @@ describe("ContactExtractor", () => {
     });
 
     test(`Given a packument where the Highlighted Contact are maintainers of the package,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.
       `, async() => {
       const extractor = new ContactExtractor({
         highlight: [

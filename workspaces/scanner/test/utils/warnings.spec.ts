@@ -37,9 +37,11 @@ function createDependency(
   } as unknown as Dependency;
 }
 
-// warnings are pushed from promise callbacks, so a claimed binary (resolved
-// packument) always lands before an unclaimed one (rejected packument).
-// that ordering is an artifact of promise scheduling, not of the input.
+/*
+ * warnings are pushed from promise callbacks, so a claimed binary (resolved
+ * packument) always lands before an unclaimed one (rejected packument).
+ * that ordering is an artifact of promise scheduling, not of the input.
+ */
 function sortByMessage(
   warnings: (NpxConfusionWarning | BinConfusionWarning)[]
 ) {

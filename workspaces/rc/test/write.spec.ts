@@ -25,7 +25,8 @@ describe("write and/or update .nodesecurerc", () => {
     await fs.rm(location, { force: true, recursive: true });
   });
 
-  it("should return a Node.js ENOENT Error because there is no .nodesecurerc file at the given location", async() => {
+  it("should return a Node.js ENOENT Error because there is " +
+    "no .nodesecurerc file at the given location", async() => {
     await fs.rm(path.join(location, CONSTANTS.CONFIGURATION_NAME), { force: true });
 
     const payload = { ...generateDefaultRC(), version: "4.5.2" };

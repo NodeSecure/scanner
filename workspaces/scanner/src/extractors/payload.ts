@@ -120,16 +120,17 @@ export class Payload<T extends ProbeExtractor<any>[]> extends EventTarget {
     e: TEvent,
     listener: TListener
   ): this {
-    if (e === "error") {
-      function wrappedErrorListener(event: Event) {
-        const customErrorEvent = event as CustomEvent<Error>;
-        try {
-          (listener as ErrorListener)(customErrorEvent.detail);
-        }
-        catch (error) {
-          console.warn("Something went wrong in error listener", { cause: error });
-        }
+    function wrappedErrorListener(event: Event) {
+      const customErrorEvent = event as CustomEvent<Error>;
+      try {
+        (listener as ErrorListener)(customErrorEvent.detail);
       }
+      catch (error) {
+        console.warn("Something went wrong in error listener", { cause: error });
+      }
+    }
+
+    if (e === "error") {
       this.addEventListener(e, wrappedErrorListener);
 
       return this;

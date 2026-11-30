@@ -52,9 +52,10 @@ function formatValue(
 }
 
 for (const [repo, i18nPath] of Object.entries(kExternalI18nRepos)) {
-  const frReq = await fetch(`https://raw.githubusercontent.com/NodeSecure/${repo}/refs/heads/master/${i18nPath}/french.js`);
+  const baseURL = `https://raw.githubusercontent.com/NodeSecure/${repo}/refs/heads/master/${i18nPath}`;
+  const frReq = await fetch(`${baseURL}/french.js`);
   const frRaw = await frReq.text();
-  const enReq = await fetch(`https://raw.githubusercontent.com/NodeSecure/${repo}/refs/heads/master/${i18nPath}/english.js`);
+  const enReq = await fetch(`${baseURL}/english.js`);
   const enRaw = await enReq.text();
 
   const tmpPathFr = path.join(os.tmpdir(), `fr-${repo}`);

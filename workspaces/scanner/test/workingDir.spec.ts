@@ -38,7 +38,8 @@ function buildFakePayload(): Payload {
 }
 
 describe("scanner.workingDir()", { concurrency: 2 }, () => {
-  it("should parse author, homepage and links for a local package who doesn't exist on the remote registry", async() => {
+  it("should parse author, homepage and links for a local " +
+    "package who doesn't exist on the remote registry", async() => {
     const file = path.join(kFixturePath, "non-npm-package");
     const result = await workingDir(file, {
       highlight: {
@@ -101,7 +102,8 @@ describe("scanner.workingDir()", { concurrency: 2 }, () => {
     ]));
   });
 
-  it("should parse local manifest author field without throwing when attempting to highlight contacts", async() => {
+  it("should parse local manifest author field without " +
+    "throwing when attempting to highlight contacts", async() => {
     const { dependencies } = await workingDir(
       path.join(kFixturePath, "non-valid-authors")
     );

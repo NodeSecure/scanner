@@ -45,7 +45,8 @@ describe("extractMetadataContacts", () => {
     );
   });
 
-  test("Given both an author and maintainers, it must return the author first followed by the maintainers", () => {
+  test("Given both an author and maintainers, " +
+    "it must return the author first followed by the maintainers", () => {
     const author: Contact = { name: "john doe" };
     const maintainers: Contact[] = [
       { name: "jane doe" },

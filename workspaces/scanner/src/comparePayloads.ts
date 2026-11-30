@@ -96,7 +96,8 @@ export function comparePayloads(
 
   if (payload.rootDependency.name !== comparedPayload.rootDependency.name) {
     throw new Error(
-      `You can't compare different package payloads '${payload.rootDependency.name}' and '${comparedPayload.rootDependency.name}'`
+      `You can't compare different package payloads '${payload.rootDependency.name}' ` +
+      `and '${comparedPayload.rootDependency.name}'`
     );
   }
 
@@ -104,7 +105,8 @@ export function comparePayloads(
   const comparedVersion = comparedPayload.rootDependency.version;
 
   return {
-    title: `'${payload.rootDependency.name}@${givenVersion}' -> '${comparedPayload.rootDependency.name}@${comparedVersion}'`,
+    title: `'${payload.rootDependency.name}@${givenVersion}' -> ` +
+      `'${comparedPayload.rootDependency.name}@${comparedVersion}'`,
     warnings: arrayDiff(
       payload.warnings,
       comparedPayload.warnings
@@ -137,7 +139,11 @@ function compareDependencies(
   for (const [name, [dep, comparedDep]] of comparable) {
     const diff = {
       publishers: arrayOfObjectsDiffByKey("name", dep.metadata.publishers, comparedDep.metadata.publishers),
-      maintainers: arrayOfObjectsDiffByKey("name", dep.metadata.maintainers, comparedDep.metadata.maintainers),
+      maintainers: arrayOfObjectsDiffByKey(
+        "name",
+        dep.metadata.maintainers,
+        comparedDep.metadata.maintainers
+      ),
       versions: compareVersions(dep.versions, comparedDep.versions),
       vulnerabilities: arrayOfObjectsDiffByKey("id", dep.vulnerabilities, comparedDep.vulnerabilities)
     };
@@ -161,9 +167,14 @@ function compareVersions(
       size: compareValues(version.size, comparedVersion.size),
       usedBy: compareDictionnaries(version.usedBy, comparedVersion.usedBy),
       isDevDependency: compareValues(version.isDevDependency, comparedVersion.isDevDependency),
-      existOnRemoteRegistry: compareValues(version.existOnRemoteRegistry, comparedVersion.existOnRemoteRegistry),
+      existOnRemoteRegistry: compareValues(
+        version.existOnRemoteRegistry,
+        comparedVersion.existOnRemoteRegistry
+      ),
       description: compareValues(version.description, comparedVersion.description),
-      author: version.author && comparedVersion.author ? compareObjects("name", version.author, comparedVersion.author) : void 0,
+      author: version.author && comparedVersion.author ?
+        compareObjects("name", version.author, comparedVersion.author) :
+        void 0,
       // @ts-ignore
       engines: compareDictionnaries(version.engines, comparedVersion.engines),
       repository: compareRepositories(version.repository, comparedVersion.repository),

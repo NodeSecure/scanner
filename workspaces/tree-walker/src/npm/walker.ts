@@ -185,8 +185,10 @@ export class TreeWalker {
       );
     }
     catch {
-      // Unable to fetch manifest for this dependency (e.g. registry unreachable, 403, etc.)
-      // Skip this branch of the tree entirely rather than crashing the whole walk.
+      /*
+       * Unable to fetch manifest for this dependency (e.g. registry unreachable, 403, etc.)
+       * Skip this branch of the tree entirely rather than crashing the whole walk.
+       */
       return;
     }
 
@@ -397,7 +399,10 @@ export class TreeWalker {
         .filter(customResolvers.entries(), ([, version]) => utils.isGitDependency(version))
         .map(([name, gitURL]) => this.walkRemoteDependency(name, { ...walkRemoteOptions, gitURL })),
       ...iter
-        .map(dependencies.entries(), ([name, ver]) => this.walkRemoteDependency(`${name}@${ver}`, walkRemoteOptions))
+        .map(
+          dependencies.entries(),
+          ([name, ver]) => this.walkRemoteDependency(`${name}@${ver}`, walkRemoteOptions)
+        )
     ];
 
     for await (const dep of combineAsyncIterators({ throwError: false }, ...iterators)) {

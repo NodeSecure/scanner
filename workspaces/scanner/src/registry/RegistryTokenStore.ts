@@ -32,7 +32,8 @@ export class RegistryTokenStore implements TokenStore {
     if (this.#memo.has(registry)) {
       return this.#memo.get(registry);
     }
-    const token = this.#config.get(this.getTokenKey(registry), "project") as string | undefined ?? this.#tokenFromEnv;
+    const projectToken = this.#config.get(this.getTokenKey(registry), "project") as string | undefined;
+    const token = projectToken ?? this.#tokenFromEnv;
     this.#memo.set(registry, token);
 
     return token;

@@ -98,6 +98,7 @@ export const FLAGS = {
   duplicated: {
     emoji: "🎭",
     title: "hasDuplicate",
-    tooltipDescription: "The package is also used somewhere else in the dependency tree but with a different version"
+    tooltipDescription: "The package is also used somewhere else in the dependency tree " +
+      "but with a different version"
   }
 } satisfies Record<string, FlagDescriptor>;

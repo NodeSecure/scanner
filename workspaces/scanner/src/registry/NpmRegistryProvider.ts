@@ -34,7 +34,11 @@ type PackumentNpmApiOptions = {
 
 export interface NpmApiClient {
   packument(name: string, options?: PackumentNpmApiOptions): Promise<Packument>;
-  packumentVersion(name: string, version: string, options?: PackumentNpmApiOptions): Promise<PackumentVersion>;
+  packumentVersion(
+    name: string,
+    version: string,
+    options?: PackumentNpmApiOptions
+  ): Promise<PackumentVersion>;
   org(namespace: string): Promise<npmRegistrySDK.NpmPackageOrg>;
 }
 
@@ -173,10 +177,14 @@ export class NpmRegistryProvider {
         return;
       }
       try {
-        const packumentVersionFromPublicRegistry = await this.#npmApiClient.packumentVersion(this.name, this.version, {
-          registry: getNpmRegistryURL(),
-          token: this.#tokenStore?.get(getNpmRegistryURL())
-        });
+        const packumentVersionFromPublicRegistry = await this.#npmApiClient.packumentVersion(
+          this.name,
+          this.version,
+          {
+            registry: getNpmRegistryURL(),
+            token: this.#tokenStore?.get(getNpmRegistryURL())
+          }
+        );
         if (!this.#hasSameSignatures(signatures, packumentVersionFromPublicRegistry.dist.signatures)) {
           this.#addDependencyConfusionWarning(warnings, await i18n.getToken("scanner.dependency_confusion"));
         }
@@ -184,7 +192,10 @@ export class NpmRegistryProvider {
       catch (err) {
         const isScoped = Boolean(org);
         if (hasStatusCode(err) && err.statusCode === kNotFoundStatusCode && !isScoped) {
-          this.#addDependencyConfusionWarning(warnings, await i18n.getToken("scanner.dependency_confusion_missing"));
+          this.#addDependencyConfusionWarning(
+            warnings,
+            await i18n.getToken("scanner.dependency_confusion_missing")
+          );
         }
       }
     }
@@ -193,17 +204,24 @@ export class NpmRegistryProvider {
     }
   }
 
-  #hasSameSignatures(signatures: Signature[] | undefined, signaturesFromPublicRegistry: Signature[] | undefined) {
+  #hasSameSignatures(
+    signatures: Signature[] | undefined,
+    signaturesFromPublicRegistry: Signature[] | undefined
+  ) {
     if (!signatures || !signaturesFromPublicRegistry) {
       return false;
     }
 
-    const sortedSignaturesFromPublic = signaturesFromPublicRegistry.sort((a, b) => a.keyid.localeCompare(b.keyid));
+    const sortedSignaturesFromPublic = signaturesFromPublicRegistry
+      .sort((a, b) => a.keyid.localeCompare(b.keyid));
     const sortedSignaturesFromPrivate = signatures.sort((a, b) => a.keyid.localeCompare(b.keyid));
 
     return sortedSignaturesFromPrivate.length === signaturesFromPublicRegistry.length &&
-      sortedSignaturesFromPrivate?.every((signature, index) => signature.keyid === sortedSignaturesFromPublic[index].keyid
-        && signature.sig === sortedSignaturesFromPublic[index].sig);
+      sortedSignaturesFromPrivate.every((signature, index) => {
+        const publicSignature = sortedSignaturesFromPublic[index];
+
+        return signature.keyid === publicSignature.keyid && signature.sig === publicSignature.sig;
+      });
   }
 
   async enrichScopedDependencyConfusionWarnings(warnings: DependencyConfusionWarning[], org: string) {
@@ -212,7 +230,10 @@ export class NpmRegistryProvider {
     }
     catch (err) {
       if (hasStatusCode(err) && err.statusCode === kNotFoundStatusCode) {
-        await this.#addDependencyConfusionWarning(warnings, await i18n.getToken("scanner.dependency_confusion_missing_org", org));
+        await this.#addDependencyConfusionWarning(
+          warnings,
+          await i18n.getToken("scanner.dependency_confusion_missing_org", org)
+        );
       }
     }
   }

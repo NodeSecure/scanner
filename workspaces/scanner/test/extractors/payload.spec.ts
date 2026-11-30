@@ -310,7 +310,8 @@ describe("HihglightedContacts", () => {
   });
 
   it(`Given dependencies where the Highlighted Contact is the author of the package,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.
       `, () => {
     const highlighted: Contact = {
       name: "TJ Holowaychuk"
@@ -331,7 +332,8 @@ describe("HihglightedContacts", () => {
   });
 
   it(`Given dependencies where the Highlighted Contact are maintainers of the package,
-      it should successfully scan, extract, and return the contact along with the list of dependencies where it appears.
+      it should successfully scan, extract, and return the contact
+      along with the list of dependencies where it appears.
       `, () => {
     const extractor = new Extractors.Payload(fakePayload, [
       new Extractors.Probes.HighlightedContacts(

@@ -20,6 +20,37 @@ import {
 import { NpmRegistryProvider } from "../src/registry/NpmRegistryProvider.ts";
 import { type TokenStore } from "../src/types.ts";
 
+type Signature = {
+  keyid: string;
+  sig: string;
+};
+
+// CONSTANTS
+const kSignature: Signature = {
+  keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+  sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
+};
+const kSignatureWithSameKey: Signature = {
+  keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+  sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
+};
+const kSecondSignature: Signature = {
+  keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzB",
+  sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfYB"
+};
+const kOtherKeySignature: Signature = {
+  keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
+  sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
+};
+
+function createPackumentVersion(
+  signatures: Signature[] | undefined
+): PackumentVersion {
+  return {
+    dist: { signatures }
+  } as unknown as PackumentVersion;
+}
+
 class FakeTokenStore implements TokenStore {
   #store: Record<string, string> = {
     "https://registry.npmjs.org/private": "private-token",
@@ -134,27 +165,9 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
                   but the signatures does not match`, async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(async() => createPackumentVersion([kSignature]));
 
-      packumentVersionMock.mock.mockImplementation(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementation(async() => createPackumentVersion([kOtherKeySignature]));
 
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: "https://registry.npmjs.org/private",
@@ -193,35 +206,13 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
     test("should not add a warning when the signatures are the same but out of order", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzB",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfYB"
-            },
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(
+        async() => createPackumentVersion([kSecondSignature, kSignature])
+      );
 
-      packumentVersionMock.mock.mockImplementation(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            },
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzB",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfYB"
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementation(
+        async() => createPackumentVersion([kSignature, kSecondSignature])
+      );
 
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: "https://registry.npmjs.org/private",
@@ -255,27 +246,11 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
     test("should add a warning when only the sig differ", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(async() => createPackumentVersion([kSignature]));
 
-      packumentVersionMock.mock.mockImplementation(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementation(
+        async() => createPackumentVersion([kSignatureWithSameKey])
+      );
 
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: "https://registry.npmjs.org/private",
@@ -312,19 +287,11 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
       }]);
     });
 
-    test("should not call the public registry when the provider registry is also the public registry", async(t) => {
+    test("should not call the public registry when the provider " +
+      "registry is also the public registry", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:jl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNeSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(async() => createPackumentVersion([kSignature]));
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: getNpmRegistryURL(),
         npmApiClient: {
@@ -355,22 +322,9 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
     test("should add a warning when private packument version has no version", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: undefined
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(async() => createPackumentVersion(undefined));
 
-      packumentVersionMock.mock.mockImplementation(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementation(async() => createPackumentVersion([kOtherKeySignature]));
 
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: "https://registry.npmjs.org/private",
@@ -410,22 +364,11 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
     test("should add a warning when public packument signatures has no version", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(
+        async() => createPackumentVersion([kOtherKeySignature])
+      );
 
-      packumentVersionMock.mock.mockImplementation(async() => ({
-        dist: {
-          signatures: undefined
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementation(async() => createPackumentVersion(undefined));
 
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: "https://registry.npmjs.org/private",
@@ -465,16 +408,7 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
     test("should not add the warning when the two signatures are the same", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementation(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementation(async() => createPackumentVersion([kOtherKeySignature]));
 
       const provider = new NpmRegistryProvider("foo", "1.5.0", {
         registry: "https://registry.npmjs.org/private",
@@ -505,19 +439,13 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
       assert.deepEqual(warnings, []);
     });
 
-    test("should add a warning when the dependency is not scoped and not on the public npm package", async(t) => {
+    test("should add a warning when the dependency is not " +
+      "scoped and not on the public npm package", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(
+        async() => createPackumentVersion([kOtherKeySignature])
+      );
 
       packumentVersionMock.mock.mockImplementation(async() => {
         throw new HttpieOnHttpError({
@@ -567,16 +495,9 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
     test("should not add a warning when the error is not a 404", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(
+        async() => createPackumentVersion([kOtherKeySignature])
+      );
 
       packumentVersionMock.mock.mockImplementation(async() => {
         throw new HttpieOnHttpError({
@@ -616,19 +537,13 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
       assert.deepEqual(warnings, []);
     });
 
-    test("should not add a warning when the dependency is a scoped and not on the public npm package", async(t) => {
+    test("should not add a warning when the dependency is a " +
+      "scoped and not on the public npm package", async(t) => {
       const packumentVersionMock = t.mock.fn<(name: string, version: string) => Promise<PackumentVersion>>();
 
-      packumentVersionMock.mock.mockImplementationOnce(async() => ({
-        dist: {
-          signatures: [
-            {
-              keyid: "SHA256:kl3bwswu80PjjokCgh0o2w5c2U4LhQAE57gj9cz1kzA",
-              sig: "MEUCIQCX/49atNLSDYZP8betYWEqB0G8zZnIyB7ibC7nRNyMiQIgHosOKHhVTVNBI/6iUNSpDokOc44zsZ7TfybMKj8YdfY="
-            }
-          ]
-        }
-      } as unknown as PackumentVersion));
+      packumentVersionMock.mock.mockImplementationOnce(
+        async() => createPackumentVersion([kOtherKeySignature])
+      );
 
       packumentVersionMock.mock.mockImplementation(async() => {
         throw new HttpieOnHttpError({
@@ -853,7 +768,8 @@ describe("NpmRegistryProvider", { concurrency: 2 }, () => {
       assert.strictEqual(mockOrg.mock.callCount(), 1);
     });
 
-    test("should not not add a dependency confusion warning when the org exist on the public registry", async(t) => {
+    test("should not not add a dependency confusion warning " +
+      "when the org exist on the public registry", async(t) => {
       const mockOrg = t.mock.fn(async(_) => {
         return {};
       });
