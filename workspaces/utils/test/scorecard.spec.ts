@@ -36,8 +36,14 @@ describe("getVCSRepositoryPathAndPlatform", () => {
   });
 
   it("should return path and platform", () => {
-    assert.deepEqual(utils.getVCSRepositoryPathAndPlatform("http://github.com/foo/bar"), ["foo/bar", "github.com"]);
-    assert.deepEqual(utils.getVCSRepositoryPathAndPlatform("https://github.com/foo/bar.git"), ["foo/bar", "github.com"]);
+    assert.deepEqual(
+      utils.getVCSRepositoryPathAndPlatform("http://github.com/foo/bar"),
+      ["foo/bar", "github.com"]
+    );
+    assert.deepEqual(
+      utils.getVCSRepositoryPathAndPlatform("https://github.com/foo/bar.git"),
+      ["foo/bar", "github.com"]
+    );
   });
 });
 

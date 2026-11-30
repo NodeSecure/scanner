@@ -21,7 +21,8 @@ const kMinimalPackageJSONIntegrity = hash({
 });
 
 describe("packageJSONIntegrityHash", () => {
-  test("Given isFromRemoteRegistry: true then it should remove install script if it contains 'node-gyp rebuild'", () => {
+  test("Given isFromRemoteRegistry: true then it should remove " +
+    "install script if it contains 'node-gyp rebuild'", () => {
     const { integrity } = packageJSONIntegrityHash({
       ...kMinimalPackageJSON,
       dependencies: {
@@ -81,7 +82,8 @@ describe("packageJSONIntegrityHash", () => {
     }
   });
 
-  test("tarball script 'node_modules/.bin/x' and registry script 'x' should produce the same integrity", () => {
+  test("tarball script 'node_modules/.bin/x' and registry " +
+    "script 'x' should produce the same integrity", () => {
     const tarball = packageJSONIntegrityHash({
       ...kMinimalPackageJSON,
       scripts: {
@@ -121,7 +123,10 @@ describe("packageJSONIntegrityHash", () => {
 
     const expectedIntegrity = hash(expectedObject);
 
-    const { integrity, object } = packageJSONIntegrityHash(packageJSONWithOptionalDeps, { isFromRemoteRegistry: true });
+    const { integrity, object } = packageJSONIntegrityHash(
+      packageJSONWithOptionalDeps,
+      { isFromRemoteRegistry: true }
+    );
 
     assert.deepEqual(object, expectedObject);
     assert.strictEqual(integrity, expectedIntegrity);

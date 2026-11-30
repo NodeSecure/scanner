@@ -281,8 +281,10 @@ export async function depWalker(
         );
 
         if (version in dep.versions) {
-          // The dependency has already entered the analysis
-          // This happens if the package is used by multiple packages in the tree
+          /*
+           * The dependency has already entered the analysis
+           * This happens if the package is used by multiple packages in the tree
+           */
           proceedDependencyScan = false;
         }
         else {
@@ -367,8 +369,10 @@ export async function depWalker(
 
   payload.vulnerabilityStrategy = strategy;
 
-  // We do this because it "seem" impossible to link all dependencies in the first walk.
-  // Because we are dealing with package only one time it may happen sometimes.
+  /*
+   * We do this because it "seem" impossible to link all dependencies in the first walk.
+   * Because we are dealing with package only one time it may happen sometimes.
+   */
   const globalWarnings: GlobalWarning[] = [];
   const highlightedPackagesExtractor = new HighlightedPackages(options.highlight?.packages ?? {});
   const npxConfusions = new Map<string, NpxConfusion[]>();

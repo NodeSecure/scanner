@@ -31,7 +31,8 @@ describe("read .nodesecurerc", () => {
     await fs.rm(location, { force: true, recursive: true });
   });
 
-  it("should return a Node.js ENOENT Error because there is no .nodesecurerc file at the given location", async() => {
+  it("should return a Node.js ENOENT Error because there is " +
+    "no .nodesecurerc file at the given location", async() => {
     const result = await read(location);
 
     assert(!result.ok);
@@ -41,7 +42,8 @@ describe("read .nodesecurerc", () => {
     assert.equal(nodejsError.code, "ENOENT");
   });
 
-  it("should read and create a new .nodesecurerc file because there is none at the given location", async() => {
+  it("should read and create a new .nodesecurerc file " +
+    "because there is none at the given location", async() => {
     const result = await read(location, { createIfDoesNotExist: true });
 
     assert(result.ok);

@@ -75,7 +75,9 @@ describe("extractNpxFromScripts", () => {
 
     it("should extract remove the version from the binary name when there is one", () => {
       assert.deepEqual(
-        Array.from(extractNpxFromScripts({ release: "npx -y -p @changesets/cli@3.0.1 -c 'changeset version'" })),
+        Array.from(extractNpxFromScripts({
+          release: "npx -y -p @changesets/cli@3.0.1 -c 'changeset version'"
+        })),
         [
           {
             binaryName: "@changesets/cli",

@@ -27,7 +27,8 @@ describe("utils.addMissingVersionFlags", () => {
 
   it("should return an empty array", () => {
     const flags = new Set([
-      "hasOutdatedDependency", "isDead", "hasManyPublishers", "hasChangedAuthor", "hasVulnerabilities", "hasDuplicate"
+      "hasOutdatedDependency", "isDead", "hasManyPublishers",
+      "hasChangedAuthor", "hasVulnerabilities", "hasDuplicate"
     ]);
     const gen = addMissingVersionFlags(flags, {
       metadata: {

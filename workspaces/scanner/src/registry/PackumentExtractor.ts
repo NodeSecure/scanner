@@ -67,7 +67,10 @@ export class PackumentExtractor {
   ) {
     const authorName = author?.name ?? null;
     const publishers = new Set();
-    const result: Pick<Dependency["metadata"], "author" | "publishers" | "maintainers" | "hasManyPublishers"> = {
+    const result: Pick<
+      Dependency["metadata"],
+      "author" | "publishers" | "maintainers" | "hasManyPublishers"
+    > = {
       author: author ? toContactWithMetadata(author) : null,
       publishers: [],
       maintainers: packument.maintainers?.map(toContactWithMetadata) ?? [],

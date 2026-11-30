@@ -29,7 +29,8 @@ describe("downloadAndExtract", () => {
     assert.ok(is.asyncFunction(gitlab.downloadAndExtract));
   });
 
-  it("should download and extract the given gitlab repository (and not delete the tar.gz archive)", async() => {
+  it("should download and extract the given gitlab repository " +
+    "(and not delete the tar.gz archive)", async() => {
     const { location } = await gitlab.downloadAndExtract("polychromatic.plombier-chauffagiste", {
       dest: tempDownloadDir,
       removeArchive: false

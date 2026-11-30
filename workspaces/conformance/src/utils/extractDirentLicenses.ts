@@ -5,5 +5,6 @@ export function extractDirentLicenses(
   dirents: Dirent[]
 ): string[] {
   return dirents
-    .flatMap((dirent) => (dirent.isFile() && dirent.name.toLowerCase().includes("license") ? [dirent.name] : []));
+    .filter((dirent) => dirent.isFile() && dirent.name.toLowerCase().includes("license"))
+    .map((dirent) => dirent.name);
 }

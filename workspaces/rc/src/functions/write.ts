@@ -18,7 +18,7 @@ export interface WriteCompletePayload {
 
 /**
  * Partially update the payload. This implies not to rewrite the content of the file when enabled.
- **/
+ */
 export interface WritePartialPayload {
   payload: Partial<RC>;
   partialUpdate: true;

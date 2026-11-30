@@ -110,7 +110,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given an invalid JSON, it should throw a custom Error with the parsing error as a cause", async(t: TestContext) => {
+    test("Given an invalid JSON, it should throw a custom Error " +
+      "with the parsing error as a cause", async(t: TestContext) => {
       const location = process.cwd();
       const expectedLocation = path.join(location, "package.json");
 
@@ -143,7 +144,8 @@ describe("ManifestManager", () => {
       assert.strictEqual(result, mama);
     });
 
-    test("Given an argument that is not a string or a ManifestManager, it must throw a TypeError", async() => {
+    test("Given an argument that is not a string or a ManifestManager, " +
+      "it must throw a TypeError", async() => {
       await assert.rejects(
         () => ManifestManager.fromPackageJSON({} as any),
         {
@@ -209,7 +211,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given an invalid JSON, it should throw a custom Error with the parsing error as a cause", (t: TestContext) => {
+    test("Given an invalid JSON, it should throw a custom Error " +
+      "with the parsing error as a cause", (t: TestContext) => {
       const location = process.cwd();
       const expectedLocation = path.join(location, "package.json");
 
@@ -264,7 +267,8 @@ describe("ManifestManager", () => {
       assert.notStrictEqual(mama.document, kMinimalPackageJSON);
     });
 
-    it("Should set default values for multiple properties if they are not present in the provided document.", () => {
+    it("Should set default values for multiple properties if " +
+      "they are not present in the provided document.", () => {
       const mama = new ManifestManager(kMinimalPackageJSON);
 
       assert.deepStrictEqual(
@@ -447,7 +451,8 @@ describe("ManifestManager", () => {
   });
 
   describe("get author", () => {
-    test("Given a PackageJSON with an unparsed author field, it should parse it and return a Contact object.", () => {
+    test("Given a PackageJSON with an unparsed author field, " +
+      "it should parse it and return a Contact object.", () => {
       const packageJSON: PackageJSON = {
         ...kMinimalPackageJSON,
         author: "John Doe <john.doe@gmail.com>"
@@ -521,7 +526,8 @@ describe("ManifestManager", () => {
   });
 
   describe("get integry", () => {
-    test("Given a WorkspacesPackageJSON, it must throw an error stating that workspaces are not supported.", () => {
+    test("Given a WorkspacesPackageJSON, it must throw an " +
+      "error stating that workspaces are not supported.", () => {
       const mama = new ManifestManager({
         ...kMinimalPackageJSON,
         workspaces: ["src/a"]
@@ -697,7 +703,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given a minimal PackageJSON with a string license then it must return the exact license value", () => {
+    test("Given a minimal PackageJSON with a string license " +
+      "then it must return the exact license value", () => {
       const expectedLicense = "MIT";
 
       const mama = new ManifestManager({
@@ -711,7 +718,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given a minimal PackageJSON with a license object then it must return the 'type' property value", () => {
+    test("Given a minimal PackageJSON with a license object " +
+      "then it must return the 'type' property value", () => {
       const expectedLicense = "MIT";
 
       const mama = new ManifestManager({
@@ -727,7 +735,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given a minimal PackageJSON with a licenses object then it must return the 'type' property value", () => {
+    test("Given a minimal PackageJSON with a licenses object " +
+      "then it must return the 'type' property value", () => {
       const expectedLicense = "MIT";
 
       const mama = new ManifestManager({
@@ -743,7 +752,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given a minimal PackageJSON with a licenses array then it must return the first license type", () => {
+    test("Given a minimal PackageJSON with a licenses array " +
+      "then it must return the first license type", () => {
       const expectedLicense = "MIT";
 
       const mama = new ManifestManager({
@@ -773,7 +783,8 @@ describe("ManifestManager", () => {
       );
     });
 
-    test("Given a minimal PackageJSON with licenses array and unexpected values then it must return null", () => {
+    test("Given a minimal PackageJSON with licenses array " +
+      "and unexpected values then it must return null", () => {
       const mama = new ManifestManager({
         ...kMinimalPackageJSON,
         licenses: ["MIT"] as any
@@ -864,7 +875,8 @@ describe("ManifestManager", () => {
     });
 
     describe("hasUnsafeScripts", () => {
-      it("Must equal true if scripts contains at least one unsafe NPM built-in script, such as postinstall.", () => {
+      it("Must equal true if scripts contains at least one " +
+        "unsafe NPM built-in script, such as postinstall.", () => {
         const cases: PackageJSON[] = [
           {
             ...kMinimalPackageJSON,

@@ -1,7 +1,9 @@
-// Ported and modified from: https://github.com/wooorm/npm-esm-vs-cjs/blob/main/script/crawl.js
-// AND https://github.com/antfu/node-modules-inspector/blob/main/packages/node-modules-tools/src/analyze-esm.ts#L8
-// Copyright (c) Titus Wormer <tituswormer@gmail.com>
-// MIT Licensed
+/*
+ * Ported and modified from: https://github.com/wooorm/npm-esm-vs-cjs/blob/main/script/crawl.js
+ * AND https://github.com/antfu/node-modules-inspector/blob/main/packages/node-modules-tools/src/analyze-esm.ts#L8
+ * Copyright (c) Titus Wormer <tituswormer@gmail.com>
+ * MIT Licensed
+ */
 
 // Import Third-party Dependencies
 import type {

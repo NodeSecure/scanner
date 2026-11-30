@@ -50,7 +50,9 @@ export function packageJSONIntegrityHash(
   const object: PackageJSONIntegrityObject = {
     name,
     version,
-    dependencies: document?.optionalDependencies ? { ...dependencies, ...document.optionalDependencies } : dependencies,
+    dependencies: document?.optionalDependencies ?
+      { ...dependencies, ...document.optionalDependencies } :
+      dependencies,
     license,
     /**
      * Note: NPM registry automatically add `./node_modules/.bin/` to scripts

@@ -33,7 +33,8 @@ describe("SourceCodeScanner", () => {
     assert.strictEqual(report.path, "NONE");
   });
 
-  test("iterate() should return empty report if we provide a manifest that doesn't exist and zero JavaScript files", async() => {
+  test("iterate() should return empty report if we provide a " +
+    "manifest that doesn't exist and zero JavaScript files", async() => {
     const mama = loadFixtureManifest("entryfiles");
     const scanner = new SourceCodeScanner(mama);
 
